@@ -1,0 +1,313 @@
+:root {
+    --bg-color: #121212;
+    --frame-color: rgba(255, 255, 255, 0.05);
+    --border-color: #333;
+    --text-color: #b366ff;
+    --accent-color: #66b3ff;
+    --error-color: #ff4d4d;
+    --button-bg: #2a2a2a;
+    --button-hover: #000;
+    --font-primary: 'Orbitron', sans-serif;
+    --font-secondary: 'Share Tech Mono', monospace;
+}
+
+body {
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-secondary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    padding: 20px;
+    position: relative;
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.calculator-container {
+    width: 100%;
+    max-width: 450px;
+    z-index: 2;
+    position: relative;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(179, 102, 255, 0.3);
+    padding: 25px;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(12px);
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 1s ease-in-out;
+}
+
+.loading-screen.fade-out {
+    opacity: 0;
+}
+
+#loading-title {
+    font-family: var(--font-primary);
+    font-size: 2.2em;
+    color: var(--accent-color);
+    text-shadow: 0 0 10px var(--accent-color);
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+#loading-text {
+    font-size: 1.1em;
+    color: var(--text-color);
+}
+
+.blinking-cursor::after {
+    content: '_';
+    opacity: 1;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.title {
+    font-family: var(--font-primary);
+    font-size: 1.5em;
+    color: var(--accent-color);
+    text-align: center;
+    width: 100%;
+    margin: 0 auto 20px auto;
+    letter-spacing: 2px;
+    text-shadow: 0 0 5px var(--accent-color);
+}
+
+.display-screen {
+    background-color: #000;
+    border: 1px solid var(--border-color);
+    padding: 20px;
+    border-radius: 5px;
+    min-height: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    position: relative;
+    box-shadow: inset 0 0 10px rgba(179, 102, 255, 0.2);
+    overflow: hidden;
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 1em;
+}
+
+.display-screen::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to bottom,
+        transparent 50%,
+        rgba(0, 0, 0, 0.5) 50%
+    );
+    background-size: 100% 4px;
+    animation: scan-line 3s linear infinite;
+}
+
+@keyframes scan-line {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 100%; }
+}
+
+.text-glow {
+    color: var(--text-color);
+    text-shadow: 0 0 8px var(--text-color), 0 0 15px var(--text-color);
+    position: relative;
+    z-index: 2;
+}
+
+#output-text {
+    font-size: 1.2em;
+    min-height: 1.5em;
+    word-break: break-word;
+}
+
+.loading-dots {
+    display: none;
+    position: absolute;
+    bottom: 10px;
+    right: 15px;
+    color: var(--accent-color);
+    font-size: 1.5em;
+    z-index: 2;
+}
+
+.loading-dots .dot {
+    opacity: 0;
+    animation: fade-in-dot 1s infinite;
+}
+
+.loading-dots .dot:nth-child(2) { animation-delay: 0.3s; }
+.loading-dots .dot:nth-child(3) { animation-delay: 0.6s; }
+
+@keyframes fade-in-dot {
+    0% { opacity: 0; }
+    50% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+.input-area {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    width: 100%;
+}
+
+#input-field {
+    width: 100%;
+    padding: 15px;
+    font-size: 1em;
+    font-family: var(--font-secondary);
+    background-color: #000;
+    border: 1px solid var(--border-color);
+    color: var(--accent-color);
+    border-radius: 5px;
+    box-shadow: inset 0 0 5px rgba(179, 102, 255, 0.2);
+    box-sizing: border-box;
+}
+
+#input-field:focus {
+    outline: none;
+    border-color: var(--text-color);
+    box-shadow: 0 0 8px var(--text-color);
+}
+
+#calculate-btn {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1em;
+    font-family: var(--font-primary);
+    background-color: var(--button-bg);
+    color: var(--accent-color);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: background-color 0.3s, color 0.3s, transform 0.1s;
+    box-shadow: 0 0 8px rgba(102, 179, 255, 0.3);
+    box-sizing: border-box;
+}
+
+#calculate-btn:hover {
+    background-color: var(--accent-color);
+    color: #121212;
+}
+#calculate-btn:active { transform: scale(0.98); }
+#calculate-btn:disabled {
+    background-color: #333;
+    cursor: not-allowed;
+    color: #555;
+    border-color: #555;
+    box-shadow: none;
+}
+
+.app-footer {
+    margin-top: 20px;
+    font-size: 0.8em;
+    text-align: center;
+    color: var(--text-color);
+    text-shadow: 0 0 5px var(--text-color);
+    width: 100%;
+}
+
+.footer-note {
+    font-size: 0.9em;
+    color: var(--error-color);
+    margin: 5px 0 0 0;
+}
+
+/* Tablet and up */
+@media (min-width: 600px) {
+    .input-area {
+        flex-wrap: nowrap;
+    }
+    #input-field {
+        width: auto;
+        flex-grow: 1;
+    }
+    #calculate-btn {
+        width: auto;
+        flex-shrink: 0;
+    }
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+    .calculator-container {
+        max-width: 95%;
+        padding: 15px;
+    }
+
+    .title {
+        font-size: 1.2em;
+    }
+
+    .display-screen {
+        padding: 15px;
+        min-height: 60px;
+        font-size: 0.9em;
+    }
+
+    #output-text {
+        font-size: 1em;
+    }
+
+    #input-field {
+        padding: 12px;
+        font-size: 1em;
+    }
+
+    #calculate-btn {
+        padding: 12px;
+        font-size: 1em;
+    }
+
+    .app-footer {
+        font-size: 0.7em;
+    }
+
+    .input-area {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    #calculate-btn,
+    #input-field {
+        width: 100%;
+    }
+}

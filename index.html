@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Deep-Thinking Calculator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="loading-screen" class="loading-screen">
+        <h1 id="loading-title">Quantum Cognitive</h1>
+        <p id="loading-text" class="blinking-cursor">Initializing...</p>
+    </div>
+    <div class="calculator-container">
+        <h1 class="title">Quantum Cognitive</h1>
+        <div class="calculator-frame">
+            <div id="display" class="display-screen">
+                <span id="output-text" class="text-glow">Enter your query below!</span>
+                <div id="loading-dots" class="loading-dots">
+                    <span class="dot">.</span>
+                    <span class="dot">.</span>
+                    <span class="dot">.</span>
+                </div>
+            </div>
+            <div class="input-area">
+                <input type="text" id="input-field" placeholder="e.g. 1 + 2" autofocus>
+                <button id="calculate-btn">Process</button>
+            </div>
+        </div>
+        <footer class="app-footer">
+            <span class="span-text">&copy; MBTech</span>
+            <p class="footer-note">Note: Results may vary and are
+                intentionally inaccurate.</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
